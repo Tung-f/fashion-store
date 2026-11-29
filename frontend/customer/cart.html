@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - FASHION STORE</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/customer.css">
+</head>
+<body>
+    <div class="page-shell">
+        <div id="site-header-mount"></div>
+
+        <main class="main-content">
+            <div class="container">
+                <div class="catalog-header">
+                    <h1 class="catalog-title">Giỏ hàng</h1>
+                    <a href="products.html" class="btn btn-outline btn-sm">Tiếp tục mua sắm</a>
+                </div>
+
+                <div class="status-bar status-bar--demo">
+                    Chức năng giỏ hàng đang hiển thị ở chế độ demo cục bộ trên trình duyệt do API Backend (/api/cart) chưa được triển khai.
+                </div>
+
+                <div id="cart-mount"></div>
+            </div>
+        </main>
+
+        <div id="site-footer-mount"></div>
+    </div>
+
+    <script src="../js/common/api.js"></script>
+    <script src="../js/common/mock-data.js"></script>
+    <script src="../js/common/auth.js"></script>
+    <script src="../js/cus/layout.js"></script>
+    <script src="../js/cus/cart.js"></script>
+</body>
+</html>

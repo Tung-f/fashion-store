@@ -1,0 +1,170 @@
+/* ==========================================================================
+   FASHION STORE - GIAO DIỆN QUẢN TRỊ (ADMIN PROTOTYPE STYLES)
+   ========================================================================== */
+
+.admin-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    background-color: var(--color-surface);
+}
+
+.admin-sidebar {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+}
+
+.admin-brand {
+    padding: 0 20px 18px;
+    border-bottom: 1px solid #333333;
+    margin-bottom: 12px;
+}
+
+.admin-brand-title {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.admin-brand-sub {
+    display: block;
+    font-size: 0.75rem;
+    color: #b3b3b3;
+    margin-top: 2px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.admin-nav-link {
+    display: block;
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    color: #d4d4d4;
+    border-left: 3px solid transparent;
+}
+
+.admin-nav-link:hover {
+    background-color: #262626;
+    color: var(--color-background);
+}
+
+.admin-nav-link--active {
+    background-color: #262626;
+    color: var(--color-background);
+    border-left-color: var(--color-background);
+    font-weight: 600;
+}
+
+.admin-nav-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #333333;
+}
+
+.admin-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.admin-topbar {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-topbar-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.admin-menu-btn {
+    display: none;
+}
+
+.admin-content {
+    padding: 24px;
+}
+
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.admin-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.admin-filters .form-control {
+    max-width: 260px;
+}
+
+.admin-thumb {
+    width: 48px;
+    height: 64px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border: 1px solid var(--color-border);
+}
+
+.admin-thumb-placeholder {
+    width: 48px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    font-size: 0.625rem;
+    color: var(--color-text-secondary);
+    text-align: center;
+    padding: 2px;
+}
+
+.table-actions {
+    display: flex;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        display: none;
+    }
+
+    .admin-sidebar--open {
+        display: flex;
+    }
+
+    .admin-menu-btn {
+        display: inline-flex;
+    }
+
+    .admin-content {
+        padding: 16px;
+    }
+}

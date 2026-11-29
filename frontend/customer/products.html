@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách sản phẩm - FASHION STORE</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/customer.css">
+</head>
+<body data-page="products">
+    <div class="page-shell">
+        <div id="site-header-mount"></div>
+
+        <main class="main-content">
+            <div class="container">
+                <div id="catalog-status-bar" class="status-bar" role="status" aria-live="polite">
+                    Đang tải dữ liệu sản phẩm...
+                </div>
+
+                <div class="shop-layout">
+                    <aside class="filter-sidebar" id="filter-sidebar" aria-label="Bộ lọc sản phẩm">
+                        <div class="filter-sidebar-header">
+                            <h2 class="filter-sidebar-title">Bộ lọc</h2>
+                            <button type="button" class="btn btn-outline btn-sm" id="clear-filters-btn">
+                                Xóa bộ lọc
+                            </button>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3 class="filter-group-title">Danh mục</h3>
+                            <div id="filter-category-list"></div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3 class="filter-group-title">Khoảng giá</h3>
+                            <div id="filter-price-list"></div>
+                        </div>
+
+                        <div class="filter-group" id="filter-size-group">
+                            <h3 class="filter-group-title">Kích thước</h3>
+                            <div class="filter-size-grid" id="filter-size-list"></div>
+                        </div>
+                    </aside>
+
+                    <section aria-label="Danh sách sản phẩm">
+                        <div class="catalog-header">
+                            <div class="catalog-title-wrap">
+                                <h1 class="catalog-title" id="catalog-title">Tất cả sản phẩm</h1>
+                                <span class="catalog-count" id="catalog-count"></span>
+                            </div>
+
+                            <div class="catalog-controls">
+                                <button
+                                    type="button"
+                                    class="btn btn-outline btn-sm filter-toggle-btn"
+                                    id="filter-toggle-btn"
+                                    aria-expanded="false"
+                                    aria-controls="filter-sidebar"
+                                >
+                                    Bộ lọc
+                                </button>
+
+                                <label for="sort-select">Sắp xếp:</label>
+                                <select id="sort-select">
+                                    <option value="default">Mặc định</option>
+                                    <option value="price-asc">Giá tăng dần</option>
+                                    <option value="price-desc">Giá giảm dần</option>
+                                    <option value="name-asc">Tên A - Z</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="product-grid" id="product-grid"></div>
+                        <nav class="pagination" id="catalog-pagination" aria-label="Phân trang sản phẩm"></nav>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <div id="site-footer-mount"></div>
+    </div>
+
+    <script src="../js/common/api.js"></script>
+    <script src="../js/common/mock-data.js"></script>
+    <script src="../js/common/auth.js"></script>
+    <script src="../js/cus/layout.js"></script>
+    <script src="../js/cus/catalog.js"></script>
+</body>
+</html>

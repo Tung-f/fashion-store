@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm - FASHION STORE</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside id="admin-sidebar-mount"></aside>
+
+        <div class="admin-main">
+            <header id="admin-topbar-mount"></header>
+
+            <main class="admin-content">
+                <div id="admin-status-bar" class="status-bar status-bar--demo" role="status" aria-live="polite">
+                    Đang tải dữ liệu sản phẩm...
+                </div>
+
+                <div class="admin-toolbar">
+                    <div class="admin-filters">
+                        <label for="product-search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+                        <input
+                            type="search"
+                            id="product-search-input"
+                            class="form-control"
+                            placeholder="Tìm kiếm tên sản phẩm..."
+                        >
+
+                        <label for="product-category-filter" class="sr-only">Lọc theo danh mục</label>
+                        <select id="product-category-filter" class="form-control">
+                            <option value="">Tất cả danh mục</option>
+                        </select>
+                    </div>
+                    <button type="button" id="add-product-btn" class="btn">
+                        Thêm sản phẩm
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Hình ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Giá bán</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body"></tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Thêm / Sửa sản phẩm -->
+    <div id="product-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="product-modal-title" class="modal-title">Thêm sản phẩm mới</h2>
+            </div>
+            <form id="product-form">
+                <div class="form-group">
+                    <label for="product-name-input" class="form-label">Tên sản phẩm</label>
+                    <input type="text" id="product-name-input" class="form-control" required maxlength="200">
+                </div>
+                <div class="form-group">
+                    <label for="product-category-input" class="form-label">Danh mục</label>
+                    <select id="product-category-input" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="product-price-input" class="form-label">Giá bán (VND)</label>
+                    <input type="number" id="product-price-input" class="form-control" required min="0" step="1000">
+                </div>
+                <div class="form-group">
+                    <label for="product-active-input" class="form-label">Trạng thái kinh doanh</label>
+                    <select id="product-active-input" class="form-control">
+                        <option value="true">Đang bán (IsActive = true)</option>
+                        <option value="false">Ngừng bán (IsActive = false)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product-image-input" class="form-label">Đường dẫn hình ảnh (tùy chọn)</label>
+                    <input
+                        type="text"
+                        id="product-image-input"
+                        class="form-control"
+                        placeholder="../assets/images/products/ao-thun-basic-trang.jpg"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="product-desc-input" class="form-label">Mô tả</label>
+                    <textarea id="product-desc-input" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-product-modal-btn" class="btn btn-outline">Hủy</button>
+                    <button type="submit" class="btn">Lưu (Demo)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Xác nhận xóa -->
+    <div id="confirm-delete-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="confirm-delete-title" class="modal-title">Xác nhận xóa</h2>
+            </div>
+            <p id="confirm-delete-text"></p>
+            <div class="modal-actions">
+                <button type="button" id="cancel-delete-btn" class="btn btn-outline">Hủy</button>
+                <button type="button" id="confirm-delete-btn" class="btn btn-danger">Xác nhận xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/common/api.js"></script>
+    <script src="../js/common/mock-data.js"></script>
+    <script src="../js/ad/layout.js"></script>
+    <script src="../js/ad/products.js"></script>
+</body>
+</html>

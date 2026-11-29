@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý danh mục - FASHION STORE</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside id="admin-sidebar-mount"></aside>
+
+        <div class="admin-main">
+            <header id="admin-topbar-mount"></header>
+
+            <main class="admin-content">
+                <div id="admin-status-bar" class="status-bar status-bar--demo" role="status" aria-live="polite">
+                    Đang tải dữ liệu danh mục...
+                </div>
+
+                <div class="admin-toolbar">
+                    <div class="admin-filters">
+                        <label for="category-search-input" class="sr-only">Tìm kiếm danh mục</label>
+                        <input
+                            type="search"
+                            id="category-search-input"
+                            class="form-control"
+                            placeholder="Tìm kiếm tên hoặc mô tả danh mục..."
+                        >
+                    </div>
+                    <button type="button" id="add-category-btn" class="btn">
+                        Thêm danh mục
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên danh mục</th>
+                                <th>Mô tả</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categories-table-body"></tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Thêm / Sửa danh mục -->
+    <div id="category-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="category-modal-title" class="modal-title">Thêm danh mục mới</h2>
+            </div>
+            <form id="category-form">
+                <div class="form-group">
+                    <label for="category-name-input" class="form-label">Tên danh mục</label>
+                    <input type="text" id="category-name-input" class="form-control" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="category-desc-input" class="form-label">Mô tả</label>
+                    <textarea id="category-desc-input" class="form-control" rows="3" maxlength="500"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-category-modal-btn" class="btn btn-outline">Hủy</button>
+                    <button type="submit" class="btn">Lưu (Demo)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Xác nhận xóa -->
+    <div id="confirm-delete-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="confirm-delete-title" class="modal-title">Xác nhận xóa</h2>
+            </div>
+            <p id="confirm-delete-text"></p>
+            <div class="modal-actions">
+                <button type="button" id="cancel-delete-btn" class="btn btn-outline">Hủy</button>
+                <button type="button" id="confirm-delete-btn" class="btn btn-danger">Xác nhận xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/common/api.js"></script>
+    <script src="../js/common/mock-data.js"></script>
+    <script src="../js/ad/layout.js"></script>
+    <script src="../js/ad/categories.js"></script>
+</body>
+</html>

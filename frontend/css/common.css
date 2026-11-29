@@ -1,0 +1,361 @@
+/* ==========================================================================
+   FASHION STORE - CSS DÙNG CHUNG (COMMON STYLES)
+   Phong cách: Minimalist E-commerce - Tối giản, rõ ràng, dễ bảo trì
+   ========================================================================== */
+
+:root {
+    --color-primary: #171717;
+    --color-background: #ffffff;
+    --color-surface: #f5f5f5;
+    --color-text: #222222;
+    --color-text-secondary: #757575;
+    --color-border: #e5e5e5;
+    --color-success: #287d3c;
+    --color-danger: #c62828;
+
+    --font-family-base: Arial, Helvetica, sans-serif;
+    --container-max-width: 1280px;
+    --radius-sm: 2px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family-base);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+}
+
+/* Trạng thái focus rõ ràng cho điều hướng bàn phím */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Nút bấm cơ bản */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+    background-color: #333333;
+    border-color: #333333;
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-outline {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    border-color: var(--color-border);
+}
+
+.btn-outline:hover:not(:disabled) {
+    background-color: var(--color-surface);
+    border-color: var(--color-primary);
+}
+
+.btn-danger {
+    background-color: var(--color-background);
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: var(--color-danger);
+    color: var(--color-background);
+}
+
+.btn-sm {
+    padding: 6px 10px;
+    font-size: 0.8125rem;
+}
+
+/* Ô nhập liệu và Select */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.form-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+}
+
+/* Khung thông báo trạng thái & chế độ Demo */
+.status-bar {
+    padding: 8px 14px;
+    font-size: 0.8125rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+}
+
+.status-bar--demo {
+    border-left: 3px solid var(--color-primary);
+    color: var(--color-text);
+}
+
+.status-bar--success {
+    border-color: var(--color-success);
+    color: var(--color-success);
+    background-color: #f4faf5;
+}
+
+.status-bar--error {
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+    background-color: #fdf4f4;
+}
+
+/* Khung ảnh sản phẩm tỷ lệ 3:4 và Placeholder trung tính */
+.product-image-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #ffffff;
+}
+
+.product-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface);
+}
+
+/* Trạng thái đang tải và danh sách trống */
+.state-box {
+    padding: 40px 20px;
+    text-align: center;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+}
+
+.state-box p + .btn {
+    margin-top: 12px;
+}
+
+/* Bảng dữ liệu chuẩn */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: left;
+}
+
+.data-table th,
+.data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+.data-table th {
+    background-color: var(--color-surface);
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Nhãn trạng thái đơn giản */
+.status-label {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.status-label--active {
+    color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.status-label--inactive {
+    color: var(--color-text-secondary);
+    border-color: var(--color-border);
+}
+
+/* Hộp thoại Modal cơ bản */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(23, 23, 23, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.modal-dialog {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
