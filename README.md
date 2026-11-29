@@ -21,7 +21,7 @@ Fashion Store là website thương mại điện tử bán quần áo và phụ 
 | Ngành học | Công nghệ thông tin |
 | Thời gian bắt đầu | 03/11/2026 |
 | Dự kiến hoàn thành | 31/12/2026 |
-| Cập nhật gần nhất | 29/11/2026 |
+| Cập nhật gần nhất | 30/11/2026 |
 | Tiến độ ước tính | 25–30% |
 
 ## 2. Công nghệ sử dụng
@@ -36,7 +36,8 @@ Fashion Store là website thương mại điện tử bán quần áo và phụ 
 
 ### Backend
 
-- Node.js
+- Node.js v26.13.0 (môi trường phát triển đã ghi nhận)
+- npm v11.20.0
 - Express.js
 - REST API
 - JSON
@@ -130,6 +131,8 @@ fashion-store/
 │   ├── assets/
 │   │   ├── icons/
 │   │   └── images/
+│   │       ├── banners/
+│   │       └── products/
 │   ├── css/
 │   └── js/
 │       ├── ad/
@@ -145,6 +148,7 @@ fashion-store/
 │   ├── requirements.md
 │   ├── database-design.md
 │   ├── api-design.md
+│   ├── image-sources.md
 │   └── test-cases.md
 │
 ├── .gitignore
@@ -155,7 +159,7 @@ fashion-store/
 
 | Thư mục | Chức năng |
 |---|---|
-| backend/config | Cấu hình kết nối Database trong src/config |
+| backend/src/config | Cấu hình kết nối Database |
 | controllers | Xử lý request và response |
 | models | Truy vấn cơ sở dữ liệu |
 | routes | Định nghĩa các API |
@@ -245,6 +249,16 @@ ProductVariants 1 --- N OrderItems
 | CartItems | 0 |
 | Orders | 0 |
 | OrderItems | 0 |
+
+### Script và kết quả kiểm tra Database
+
+| File | Chức năng | Trạng thái tại máy phát triển |
+|---|---|---|
+| database/database.sql | Tạo Database, 7 bảng và ràng buộc | Đã xuất và bổ sung lệnh tạo Database |
+| database/seed.sql | Khởi tạo dữ liệu mẫu | Đã xuất |
+| database/test.sql | Kiểm tra cấu trúc và dữ liệu | Đã chạy thành công trên DB hiện tại |
+
+Kiểm tra ngày 30/11/2026: 7 bảng nghiệp vụ, 7 khóa ngoại (đều được bật và tin cậy), 23 bản ghi mẫu và tổng tồn kho 230 đơn vị. Bảng sysdiagrams của SSMS không thuộc 7 bảng nghiệp vụ. Chưa xác minh riêng thông báo DBCC và chưa kiểm thử cài đặt sạch.
 
 ### Trạng thái đơn hàng
 
@@ -362,20 +376,24 @@ Mở SSMS và đăng nhập bằng Windows Authentication.
 
 ### Bước 6: Tạo Database
 
-Mở SSMS bằng tài khoản có quyền tạo Database.
+Mở SSMS bằng Windows Authentication với tài khoản có quyền tạo Database và bảng. Kết nối đúng instance SQL Server đã cấu hình.
 
-Sau khi các script SQL trong repository được hoàn thiện, chạy lần lượt:
+Mở từng file bằng Ctrl+O trong SSMS, kiểm tra tên tab rồi nhấn F5 theo thứ tự:
 
-```text
-database/database.sql
-database/seed.sql
-```
+1. `database/database.sql`: tạo FashionStoreDB nếu chưa tồn tại, sau đó tạo 7 bảng và các ràng buộc. File đã có lệnh CREATE DATABASE có điều kiện, không cần tạo Database thủ công.
+2. `database/seed.sql`: thêm 6 danh mục, 5 sản phẩm và 12 biến thể.
+3. `database/test.sql`: kiểm tra cấu trúc và dữ liệu.
 
-Kiểm tra Database FashionStoreDB và 7 bảng đã được tạo.
+| Kết quả mong đợi khi cài đặt mới | Số lượng |
+|---|---:|
+| Bảng nghiệp vụ | 7 |
+| Khóa ngoại | 7 |
+| Danh mục | 6 |
+| Sản phẩm | 5 |
+| Biến thể | 12 |
+| Tổng tồn kho | 230 |
 
-**Trạng thái hiện tại:** Database đã tồn tại trên máy phát triển, nhưng script tạo bảng và dữ liệu mẫu chưa được lưu đầy đủ vào repository. Bước này sẽ được cập nhật trước khi hoàn tất bàn giao dự án.
-
-Không chạy lại script tạo Database trên cơ sở dữ liệu đang sử dụng nếu chưa kiểm tra nội dung script.
+**Lưu ý:** Chỉ chạy hai script đầu trên môi trường khởi tạo mới, chưa có bảng hoặc dữ liệu tương ứng. Lệnh tạo Database có điều kiện không có nghĩa toàn bộ script chạy lặp lại an toàn. Chạy lại seed.sql có thể gây lỗi Msg 2627 (trùng khóa chính). Không xóa Database hiện tại để thử cài đặt. test.sql chỉ kiểm tra, có thể chạy trên DB đang sử dụng bằng tài khoản đủ quyền. Quy trình cài đặt sạch chưa được kiểm thử đầy đủ.
 
 ### Bước 7: Tạo tài khoản kết nối Database
 
@@ -415,7 +433,7 @@ Không cấp quyền sysadmin cho tài khoản ứng dụng.
 
 ### Bước 8: Cấu hình biến môi trường
 
-Trong thư mục backend, tạo file `.env` từ `.env.example`.
+Trong Terminal đang đứng tại thư mục backend, tạo file `.env` từ `.env.example` (nếu chưa có).
 
 PowerShell:
 
@@ -435,6 +453,17 @@ Các thông tin cần cấu hình gồm:
 | Database User | fashion_app |
 | Database Password | Mật khẩu tự thiết lập |
 | Backend Port | 3000 |
+
+Ví dụ cấu hình (thay mật khẩu bằng mật khẩu SQL Login tự tạo):
+
+```dotenv
+PORT=3000
+DB_SERVER=127.0.0.1
+DB_PORT=1433
+DB_NAME=FashionStoreDB
+DB_USER=fashion_app
+DB_PASSWORD=REPLACE_WITH_STRONG_PASSWORD
+```
 
 Sử dụng đúng tên biến được định nghĩa trong `.env.example` và `src/config/database.js`.
 
@@ -592,7 +621,11 @@ Giao diện đã được duyệt về phong cách thiết kế trên Desktop. V
 - [x] Thêm dữ liệu mẫu.
 - [x] Kết nối Node.js với SQL Server.
 - [x] Kiểm thử kết nối Database.
-- [ ] Lưu đầy đủ script SQL vào Repository.
+- [x] Xuất database.sql và seed.sql.
+- [x] Xây dựng test.sql và chạy kiểm tra Database hiện tại.
+- [x] Xác minh số bảng, dữ liệu mẫu, khóa ngoại và tồn kho.
+- [ ] Commit và push các script SQL lên GitHub.
+- [ ] Kiểm thử khởi tạo Database trên môi trường mới.
 
 ### Giai đoạn 3: Xây dựng Backend
 
@@ -644,7 +677,7 @@ Giao diện đã được duyệt về phong cách thiết kế trên Desktop. V
 
 ## 11. Tiến độ tổng thể
 
-Cập nhật ngày 29/11/2026.
+Cập nhật ngày 30/11/2026.
 
 | Phân hệ | Tiến độ ước tính |
 |---|---:|
@@ -683,12 +716,20 @@ Các tỷ lệ trên là ước lượng theo phạm vi đồ án, không phải
 | Phân trang demo | PASS |
 | Giỏ hàng demo | PASS |
 | Đồng bộ IsActive | PASS |
+| Kiểm tra 7 bảng nghiệp vụ | PASS |
+| Kiểm tra 7 khóa ngoại | PASS |
+| Dữ liệu danh mục, sản phẩm, biến thể | 6/5/12 — PASS |
+| Tổng tồn kho | 230 — PASS |
+| Thực thi test.sql trên DB hiện tại | PASS |
+| Xác minh riêng thông báo DBCC | Chưa xác minh |
+| Khởi tạo Database trên môi trường mới | NOT TESTED |
+| Kiểm thử chức năng trực tiếp trên trình duyệt đầy đủ | NOT TESTED |
 | Kiểm thử responsive đầy đủ | NOT TESTED |
 | Authentication | NOT IMPLEMENTED |
 | RBAC | NOT IMPLEMENTED |
 | Đặt hàng COD | NOT IMPLEMENTED |
 
-Các kết quả kiểm thử Frontend tự động được ghi nhận từ báo cáo kiểm thử của Antigravity. Kiểm thử trực tiếp trên trình duyệt chưa hoàn tất.
+Kết quả Database được ghi nhận từ SSMS ngày 30/11/2026. Kết quả Frontend tự động dựa trên báo cáo Antigravity (kiểm tra cú pháp Node.js, DOM mô phỏng và tài nguyên HTTP). Giao diện Desktop đã được duyệt về thiết kế; kiểm thử chức năng đầy đủ trên trình duyệt và thiết bị di động chưa hoàn tất.
 
 ## 13. Các giới hạn hiện tại
 
@@ -696,10 +737,11 @@ Các kết quả kiểm thử Frontend tự động được ghi nhận từ bá
 - Chưa cấu hình Express phục vụ Frontend.
 - Chưa triển khai API sản phẩm và biến thể.
 - Chưa triển khai xác thực và phân quyền.
-- Trang quản trị chỉ phục vụ mục đích trình diễn prototype.
+- Trang quản trị chỉ phục vụ mục đích trình diễn prototype, chưa được bảo vệ bằng xác thực và phân quyền.
 - Giỏ hàng chưa lưu vào SQL Server.
 - ImageURL của sản phẩm trong Database chưa được cập nhật.
-- Script SQL chưa được hoàn thiện trong Repository.
+- Chưa kiểm thử cài đặt sạch; seed.sql chưa hỗ trợ chạy lặp lại an toàn.
+- Tại thời điểm cập nhật, Frontend mới và các script SQL đang chờ commit/push; cần đồng bộ trước khi chia sẻ link.
 - Chưa kiểm thử đầy đủ trên thiết bị di động.
 
 Phiên bản hiện tại chỉ dành cho phát triển và trình diễn cục bộ, chưa phù hợp triển khai Production.
@@ -718,13 +760,12 @@ Phiên bản hiện tại chỉ dành cho phát triển và trình diễn cục 
 
 ### Công việc ưu tiên tiếp theo
 
-1. Kiểm thử giao diện trên trình duyệt.
-2. Cấu hình express.static.
-3. Kết nối danh mục từ SQL Server với Frontend.
-4. Lưu script Database vào Repository.
+1. Kiểm tra bảo mật trước khi commit; đưa script SQL, Frontend và README lên GitHub.
+2. Kiểm thử clone và setup trên môi trường mới trước khi chia sẻ.
+3. Kiểm thử giao diện trên trình duyệt.
+4. Cấu hình express.static và tích hợp danh mục thật.
 5. Hoàn thành CRUD danh mục.
-6. Xây dựng API sản phẩm.
-7. Hiển thị sản phẩm thật trên giao diện.
+6. Xây dựng API sản phẩm và hiển thị sản phẩm thật.
 
 ## 15. Một số lỗi thường gặp
 
@@ -758,6 +799,10 @@ Frontend và Backend đang chạy trên hai port khác nhau, trong khi Frontend 
 
 Giải pháp dự kiến: sử dụng express.static để phục vụ Frontend và Backend trên cùng port 3000.
 
+### Lỗi Msg 2627 khi chạy seed.sql
+
+Dữ liệu có thể đã tồn tại. Không chạy lại seed.sql trên DB đang có dữ liệu mẫu. Dùng test.sql để kiểm tra; không xóa dữ liệu để xử lý lỗi này.
+
 ## 16. Quy định bảo mật
 
 Không đưa các thông tin sau lên GitHub:
@@ -769,7 +814,7 @@ Không đưa các thông tin sau lên GitHub:
 - Thông tin tài khoản cá nhân.
 - Thư mục node_modules.
 
-Sử dụng .env.example để chia sẻ cấu hình mẫu.
+Sử dụng .env.example để chia sẻ cấu hình mẫu. Kiểm tra git status và git diff --cached trước khi commit. Không mở port SQL Server ra Internet chỉ để trình diễn. Kiểm tra quyền sử dụng hình ảnh theo docs/image-sources.md trước khi công khai repository.
 
 ## 17. Trạng thái dự án
 
