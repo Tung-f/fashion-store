@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const state = {
         categories: [],
-        products: typeof MOCK_PRODUCTS !== 'undefined' ? MOCK_PRODUCTS.map((item) => ({ ...item })) : [],
+products: [],
         searchQuery: '',
         categoryFilter: '',
         editingId: null,
@@ -41,19 +41,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
     const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
 
-    try {
-        const catResult = await loadCategoriesWithSource();
-        state.categories = catResult.categories;
-        showAdminMessage(
-            'admin-status-bar',
-            catResult.isDemo
-                ? `${catResult.notice} Dữ liệu sản phẩm đang ở chế độ demo cục bộ (API /api/products chưa triển khai).`
-                : 'Danh mục từ API Backend (/api/categories). Dữ liệu sản phẩm và các thao tác Thêm/Sửa/Xóa đang chạy chế độ demo cục bộ (API /api/products chưa triển khai).',
-            catResult.isDemo ? 'error' : 'demo'
-        );
-    } catch (error) {
-        showAdminMessage('admin-status-bar', `Lỗi tải danh mục: ${error.message}`, 'error');
-    }
+   
+try {
+    const catResult = await loadCategoriesWithSource();
+
+    state.categories = catResult.categories;
+    state.products = await getProducts();
+
+    showAdminMessage(
+        'admin-status-bar',
+        'Dữ liệu sản phẩm và danh mục từ SQL Server.',
+        'success'
+    );
+
+} catch (error) {
+    showAdminMessage(
+        'admin-status-bar',
+        error.message,
+        'error'
+    );
+    return;
+}
+
 
     populateCategoryDropdowns();
     renderProductsTable();
@@ -70,7 +79,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     addBtn.addEventListener('click', () => {
         state.editingId = null;
-        formTitle.textContent = 'Thêm sản phẩm mới (Demo)';
+        formTitle.textContent = 'Thêm sản phẩm mới';
         nameInput.value = '';
         if (state.categories.length > 0) {
             categoryInput.value = String(state.categories[0].CategoryID);
@@ -92,57 +101,67 @@ document.addEventListener('DOMContentLoaded', async () => {
         confirmModal.hidden = true;
     });
 
-    productForm.addEventListener('submit', (event) => {
-        event.preventDefault();
 
-        const productName = nameInput.value.trim();
-        const categoryId = Number(categoryInput.value);
-        const price = Number(priceInput.value);
-        const isActive = activeInput.value === 'true';
-        const imageUrl = imageInput.value.trim();
-        const description = descInput.value.trim();
+productForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-        if (!productName || !Number.isInteger(categoryId) || categoryId <= 0 || Number.isNaN(price) || price < 0) {
-            showAdminMessage('admin-status-bar', 'Vui lòng nhập đầy đủ Tên sản phẩm, Danh mục và Giá bán hợp lệ.', 'error');
+    const productName = nameInput.value.trim();
+    const categoryId = Number(categoryInput.value);
+    const price = Number(priceInput.value);
+    const isActive = activeInput.value === 'true';
+    const imageUrl = imageInput.value.trim();
+    const description = descInput.value.trim();
+
+    if (!productName ||
+        categoryId <= 0 ||
+        priceInput.value.trim() === '' ||
+        !Number.isFinite(price) ||
+        price < 0) {
+
+        alert('Thông tin sản phẩm không hợp lệ');
+        return;
+    }
+
+    try {
+        let url = '/api/products';
+        let method = 'POST';
+
+        if (state.editingId !== null) {
+            url = url + '/' + state.editingId;
+            method = 'PUT';
+        }
+
+        const response = await fetch(url, {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                ProductName: productName,
+                CategoryID: categoryId,
+                Price: price,
+                Description: description,
+                ImageURL: imageUrl,
+                IsActive: isActive
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            alert(result.message);
             return;
         }
 
-        if (state.editingId === null) {
-            const nextId = state.products.reduce((max, p) => Math.max(max, Number(p.ProductID) || 0), 0) + 1;
-            state.products.unshift({
-                ProductID: nextId,
-                CategoryID: categoryId,
-                ProductName: productName,
-                Description: description,
-                Price: price,
-                ImageURL: imageUrl,
-                IsActive: isActive
-            });
-            showAdminMessage(
-                'admin-status-bar',
-                `Đã thêm sản phẩm "${productName}" ở chế độ demo giao diện (chưa lưu vào SQL Server).`,
-                'success'
-            );
-        } else {
-            const target = state.products.find((p) => Number(p.ProductID) === Number(state.editingId));
-            if (target) {
-                target.ProductName = productName;
-                target.CategoryID = categoryId;
-                target.Price = price;
-                target.IsActive = isActive;
-                target.ImageURL = imageUrl;
-                target.Description = description;
-                showAdminMessage(
-                    'admin-status-bar',
-                    `Đã cập nhật sản phẩm "${productName}" ở chế độ demo giao diện (chưa lưu vào SQL Server).`,
-                    'success'
-                );
-            }
-        }
+        alert('Lưu sản phẩm thành công');
+        window.location.reload();
 
-        formModal.hidden = true;
-        renderProductsTable();
-    });
+    } catch (error) {
+        console.error(error);
+        alert('Không thể kết nối Backend');
+    }
+});
+
 
     confirmDeleteBtn.addEventListener('click', () => {
         if (state.deletingId === null) return;
@@ -257,7 +276,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
             editBtn.addEventListener('click', () => {
                 state.editingId = product.ProductID;
-                formTitle.textContent = `Sửa sản phẩm #${product.ProductID} (Demo)`;
+                formTitle.textContent = `Sửa sản phẩm #${product.ProductID}`;
                 nameInput.value = product.ProductName || '';
                 categoryInput.value = String(product.CategoryID);
                 priceInput.value = String(product.Price);
@@ -273,15 +292,38 @@ document.addEventListener('DOMContentLoaded', async () => {
                 text: isActive ? 'Ngừng bán' : 'Mở bán',
                 attrs: { type: 'button' }
             });
-            toggleBtn.addEventListener('click', () => {
-                product.IsActive = !isActive;
-                renderProductsTable();
-                showAdminMessage(
-                    'admin-status-bar',
-                    `Đã chuyển trạng thái "${product.ProductName}" sang ${product.IsActive ? 'Đang bán (IsActive = true)' : 'Ngừng bán (IsActive = false)'} ở chế độ demo (chưa lưu vào SQL Server).`,
-                    'success'
-                );
-            });
+
+toggleBtn.addEventListener('click', async () => {
+    try {
+        const response = await fetch(
+            '/api/products/' + product.ProductID + '/status',
+            {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    IsActive: !isActive
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            alert(result.message);
+            return;
+        }
+
+        alert('Cập nhật trạng thái thành công');
+        window.location.reload();
+
+    } catch (error) {
+        console.error(error);
+        alert('Không thể kết nối Backend');
+    }
+});
+
 
             const deleteBtn = createEl('button', {
                 className: 'btn btn-danger btn-sm',
@@ -297,7 +339,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             actionWrap.appendChild(editBtn);
             actionWrap.appendChild(toggleBtn);
-            actionWrap.appendChild(deleteBtn);
+            
             actionTd.appendChild(actionWrap);
             tr.appendChild(actionTd);
 

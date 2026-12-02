@@ -11,40 +11,57 @@ document.addEventListener('DOMContentLoaded', async () => {
     const params = new URLSearchParams(window.location.search);
     const productId = Number(params.get('id'));
 
-    // Tải danh mục để hiển thị Navigation và tên danh mục
-    let categories = [];
-    try {
-        const catResult = await loadCategoriesWithSource();
-        categories = catResult.categories;
-        populateNavigationCategories(categories, '', 'detail');
-        updateDataSourceIndicator(
-            catResult.isDemo
-                ? `${catResult.notice} Chi tiết sản phẩm đang dùng dữ liệu mẫu.`
-                : 'Danh mục từ API Backend (/api/categories). Chi tiết sản phẩm và giỏ hàng đang chạy chế độ demo.',
-            catResult.isDemo
-        );
-    } catch (error) {
-        updateDataSourceIndicator(`Không thể tải danh mục từ Backend (${error.message}).`, true);
-    }
 
-    if (!Number.isInteger(productId) || productId <= 0) {
-        renderNotFound(mount, 'Mã sản phẩm không hợp lệ.');
+// Kiểm tra ID sản phẩm
+if (!Number.isInteger(productId) || productId <= 0) {
+    renderNotFound(mount, 'Mã sản phẩm không hợp lệ.');
+    return;
+}
+
+let categories = [];
+let product;
+let variants = [];
+
+// Lấy dữ liệu từ Backend
+try {
+    const catResult = await loadCategoriesWithSource();
+
+    categories = catResult.categories;
+
+    populateNavigationCategories(categories, '', 'detail');
+
+    // Lấy thông tin sản phẩm
+    product = await getProductById(productId);
+
+    // Kiểm tra trạng thái kinh doanh
+    if (product.IsActive === false) {
+        renderNotFound(mount, 'Sản phẩm đã ngừng kinh doanh.');
         return;
     }
 
-    const product = (typeof MOCK_PRODUCTS !== 'undefined')
-        ? MOCK_PRODUCTS.find((p) => p.ProductID === productId)
-        : null;
+    // Lấy kích thước, màu sắc và tồn kho
+    variants = await getProductVariants(productId);
 
-    if (!product) {
-        renderNotFound(mount, 'Không tìm thấy sản phẩm yêu cầu.');
-        return;
-    }
+    updateDataSourceIndicator(
+        'Thông tin sản phẩm từ SQL Server. Giỏ hàng đang ở chế độ demo.',
+        false
+    );
 
-    const category = categories.find((c) => Number(c.CategoryID) === Number(product.CategoryID));
-    const variants = (typeof MOCK_VARIANTS !== 'undefined')
-        ? MOCK_VARIANTS.filter((v) => v.ProductID === product.ProductID)
-        : [];
+} catch (error) {
+    console.error(error);
+
+    renderNotFound(mount, error.message);
+
+    updateDataSourceIndicator(error.message, true);
+
+    return;
+}
+
+// Lấy tên danh mục của sản phẩm
+const category = categories.find(
+    (c) => c.CategoryID === product.CategoryID
+);
+
 
     document.title = `${product.ProductName} - FASHION STORE`;
 

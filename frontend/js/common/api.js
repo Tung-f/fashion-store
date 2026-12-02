@@ -9,7 +9,7 @@ const APP_CONFIG = {
      * có thể cấu hình tại đây (ví dụ: "http://localhost:3000").
      */
     API_BASE_URL: '',
-    USE_MOCK_DATA: true
+    USE_MOCK_DATA: false
 };
 
 /**
@@ -172,4 +172,39 @@ function createProductImageFrame(imageUrl, altText) {
     img.addEventListener('error', renderPlaceholder);
     frame.appendChild(img);
     return frame;
+}
+
+// Lấy danh sách sản phẩm
+async function getProducts() {
+    const result = await fetchJson('/api/products?limit=100');
+
+    if (!result || !result.success || !Array.isArray(result.data)) {
+        throw new Error('Không thể tải danh sách sản phẩm');
+    }
+
+    return result.data;
+}
+
+// Lấy chi tiết sản phẩm
+async function getProductById(productId) {
+    const result = await fetchJson('/api/products/' + productId);
+
+    if (!result || !result.success || !result.data) {
+        throw new Error('Không tìm thấy sản phẩm');
+    }
+
+    return result.data;
+}
+
+// Lấy danh sách biến thể của sản phẩm
+async function getProductVariants(productId) {
+    const result = await fetchJson(
+        '/api/products/' + productId + '/variants'
+    );
+
+    if (!result || !result.success || !Array.isArray(result.data)) {
+        throw new Error('Không thể tải biến thể sản phẩm');
+    }
+
+    return result.data;
 }

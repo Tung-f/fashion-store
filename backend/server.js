@@ -1,3 +1,5 @@
+import path from 'path';
+import { fileURLToPath } from 'url';
 import express from "express";
 import dotenv from "dotenv";
 import { connectDB } from "./src/config/database.js";
@@ -9,6 +11,12 @@ dotenv.config();
 
 // Khởi tạo ứng dụng Express
 const app = express();
+// Xác định đường dẫn thư mục hiện tại
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Xác định thư mục frontend
+const frontendPath = path.join(__dirname, '../frontend');
 
 // Khai báo cổng hoạt động
 const PORT = process.env.PORT || 3000;
@@ -18,6 +26,8 @@ app.use(express.json());
 
 // Middleware xử lý dữ liệu từ HTML Form
 app.use(express.urlencoded({ extended: true }));
+// Cho phép truy cập các file giao diện
+app.use(express.static(frontendPath));
 
 // Đăng ký API danh mục sản phẩm
 app.use('/api/categories', categoryRoutes);
@@ -29,8 +39,8 @@ app.use('/api/products', productRoutes);
 app.use('/api/variants', variantRoutes);
 
 // Route kiểm tra Web Server
-app.get("/", (req, res) => {
-  res.send("Welcome to Fashion Store!");
+app.get('/', (req, res) => {
+    res.redirect('/customer/index.html');
 });
 
 // API kiểm tra trạng thái hệ thống
