@@ -2,7 +2,8 @@ import express from "express";
 import dotenv from "dotenv";
 import { connectDB } from "./src/config/database.js";
 import categoryRoutes from "./src/routes/category.routes.js";
-
+import productRoutes from './src/routes/product.routes.js';
+import variantRoutes from './src/routes/variant.routes.js';
 // Đọc biến môi trường
 dotenv.config();
 
@@ -19,7 +20,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Đăng ký API danh mục sản phẩm
-app.use("/api/categories", categoryRoutes);
+app.use('/api/categories', categoryRoutes);
+
+// Đăng ký API sản phẩm
+app.use('/api/products', productRoutes);
+
+// Đăng ký API biến thể sản phẩm
+app.use('/api/variants', variantRoutes);
 
 // Route kiểm tra Web Server
 app.get("/", (req, res) => {
@@ -50,5 +57,6 @@ const startServer = async () => {
     process.exit(1);
   }
 };
+
 
 startServer();
